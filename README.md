@@ -61,7 +61,7 @@ pip install -r requirements.txt
 | Random Forest | 1.748 | 1.706 | 0.583 | 34,955 |
 | **LightGBM (final)** | 1.754 | **1.704** | **0.584** | **34,742** |
 
-Random Forest and LightGBM are practically tied; LightGBM was kept because it is slightly better on the test set and its model file is about 30× smaller.
+Random Forest and LightGBM are within 0.006 RMSE of each other (Random Forest is slightly better in cross-validation, LightGBM slightly better on the test set). LightGBM was kept because it trained about nine times faster in cross-validation (131 s vs 1,230 s) and is faster to explain with SHAP.
 
 **Experiments** (5-fold CV on the training set):
 - Low-value filter (`reports/experiment_low_value_filter.csv`): removing lots below €100 from training gives the lowest CV RMSE (1.733 vs 1.755 without a filter)
